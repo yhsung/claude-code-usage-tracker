@@ -4,7 +4,7 @@ set -e
 # Claude Code Usage Tracker Feature Installation Script
 # This script installs the usage collector agent in a devcontainer
 
-echo "Installing Claude Code Usage Tracker..."
+echo "Installing Claude Code Usage Tracker v1.0.1..."
 
 # Get feature options from environment variables
 COLLECTOR_ENDPOINT="${COLLECTORENDPOINT:-http://host.docker.internal:8080/collect}"
@@ -50,6 +50,8 @@ cat > "$INSTALL_DIR/claude_collector_agent.py" << 'COLLECTOR_SCRIPT'
 Claude Token Usage Collector Agent
 Lightweight agent that monitors and reports Claude API usage from devcontainers
 """
+
+__version__ = "1.0.1"
 
 import os
 import json

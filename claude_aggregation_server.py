@@ -4,6 +4,8 @@ Claude Usage Aggregation Server
 Central server that collects and aggregates usage data from multiple devcontainers
 """
 
+__version__ = "1.0.1"
+
 import os
 import json
 import sqlite3

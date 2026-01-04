@@ -5,6 +5,8 @@ Single-file collector that can be dropped into any devcontainer
 No external dependencies required
 """
 
+__version__ = "1.0.1"
+
 import os
 import json
 import time

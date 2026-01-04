@@ -1,6 +1,6 @@
 {
   "id": "claude-usage-tracker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "Claude Code Usage Tracker",
   "description": "Automatically track Claude Code API usage across your devcontainers with centralized collection and monitoring",
   "documentationURL": "https://github.com/yhsung/claude-code-usage-tracker",
