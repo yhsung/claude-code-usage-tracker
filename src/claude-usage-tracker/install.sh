@@ -15,15 +15,28 @@ ENABLED="${ENABLED:-true}"
 OFFLINE_MODE="${OFFLINEMODE:-false}"
 AUTO_START="${AUTOSTART:-true}"
 
-# Ensure Python 3 is available
-if ! command -v python3 &> /dev/null; then
-    echo "Python 3 is required but not found. Installing..."
-    apt-get update && apt-get install -y python3 python3-pip
+# Install dependencies
+if command -v apt-get &> /dev/null; then
+    echo "Installing dependencies via apt-get..."
+    apt-get update
+    # Install python3, pip, and requests (preferred via apt to avoid PEP 668 issues)
+    apt-get install -y python3 python3-pip python3-requests
+elif command -v apk &> /dev/null; then
+    echo "Installing dependencies via apk..."
+    apk add --no-cache python3 py3-pip py3-requests
 fi
 
-# Install required Python packages
-echo "Installing Python dependencies..."
-pip3 install --no-cache-dir requests
+# Fallback: Install requests via pip if not available
+if ! python3 -c "import requests" &> /dev/null; then
+    echo "Installing requests via pip..."
+    if command -v python3 &> /dev/null; then
+        # Try with break-system-packages for newer pip/ubuntu, fallback to normal
+        python3 -m pip install --no-cache-dir requests --break-system-packages 2>/dev/null || python3 -m pip install --no-cache-dir requests
+    else
+        echo "Error: Python 3 is required but not found."
+        exit 1
+    fi
+fi
 
 # Create installation directory
 INSTALL_DIR="/usr/local/lib/claude-usage-tracker"

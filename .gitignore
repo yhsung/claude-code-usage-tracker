@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual Environments
+venv/
+env/
+.env
+.venv/
+
+# Logs
+*.log
+pip-log.txt
+
+# Database
+*.db
+*.sqlite3
+claude_usage.db
+
+# Testing and Coverage
+.tox/
+.coverage
+htmlcov/
+.pytest_cache/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project Specific
+usage_data.json
+claude_usage_export.json
+*.pid

@@ -54,7 +54,7 @@ class UsageDatabase:
             )
         ''')
         
-        cursor.execute('''
+        cursor.executescript('''
             CREATE INDEX IF NOT EXISTS idx_usage_date ON usage_reports(report_timestamp);
             CREATE INDEX IF NOT EXISTS idx_usage_container ON usage_reports(container_id);
             CREATE INDEX IF NOT EXISTS idx_usage_project ON usage_reports(project_name);
