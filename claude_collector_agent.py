@@ -4,7 +4,7 @@ Claude Token Usage Collector Agent
 Lightweight agent that monitors and reports Claude API usage from devcontainers
 """
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
 import os
 import json
