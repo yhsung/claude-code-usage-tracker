@@ -1,0 +1,56 @@
+{
+  "id": "claude-usage-tracker",
+  "version": "1.0.0",
+  "name": "Claude Code Usage Tracker",
+  "description": "Automatically track Claude Code API usage across your devcontainers with centralized collection and monitoring",
+  "documentationURL": "https://github.com/yhsung/claude-code-usage-tracker",
+  "licenseURL": "https://github.com/yhsung/claude-code-usage-tracker/blob/main/LICENSE",
+  "options": {
+    "collectorEndpoint": {
+      "type": "string",
+      "default": "http://host.docker.internal:8787/collect",
+      "description": "The endpoint URL where usage data will be sent"
+    },
+    "projectName": {
+      "type": "string",
+      "default": "auto",
+      "description": "Project name for tracking (auto-detect from git/folder if 'auto')"
+    },
+    "collectionInterval": {
+      "type": "string",
+      "default": "300",
+      "description": "Collection interval in seconds"
+    },
+    "apiKey": {
+      "type": "string",
+      "default": "",
+      "description": "API key for authentication with the collector endpoint (optional)"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable or disable the usage collector"
+    },
+    "offlineMode": {
+      "type": "boolean",
+      "default": false,
+      "description": "Enable offline mode to cache data locally when endpoint is unavailable"
+    },
+    "autoStart": {
+      "type": "boolean",
+      "default": true,
+      "description": "Automatically start the collector daemon on container startup"
+    }
+  },
+  "installsAfter": [
+    "ghcr.io/devcontainers/features/common-utils",
+    "ghcr.io/devcontainers/features/python"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python"
+      ]
+    }
+  }
+}

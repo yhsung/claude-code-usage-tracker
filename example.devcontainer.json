@@ -1,0 +1,50 @@
+{
+  "name": "My Project with Claude Usage Tracking",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  
+  // Option 1: Using the feature (if published to a registry)
+  "features": {
+    "ghcr.io/yourusername/claude-usage-collector:latest": {
+      "collectorEndpoint": "${localEnv:CLAUDE_COLLECTOR_ENDPOINT:http://host.docker.internal:8787/collect}",
+      "projectName": "${localWorkspaceFolderBasename}",
+      "enabled": true
+    }
+  },
+  
+  // Option 2: Manual setup with lifecycle scripts
+  "onCreateCommand": "curl -sSL https://raw.githubusercontent.com/yourusername/claude-collector/main/install-collector.sh | bash",
+  
+  "postStartCommand": "claude-collector --daemon &",
+  
+  // Environment variables for the collector
+  "remoteEnv": {
+    "CLAUDE_COLLECTOR_ENDPOINT": "${localEnv:CLAUDE_COLLECTOR_ENDPOINT:http://host.docker.internal:8787/collect}",
+    "CLAUDE_COLLECTION_INTERVAL": "300",
+    "PROJECT_NAME": "${localWorkspaceFolderBasename}",
+    "CLAUDE_COLLECTOR_ENABLED": "true"
+  },
+  
+  // Mount the collector script directly
+  "mounts": [
+    {
+      "source": "${localEnv:HOME}/.claude/collector/claude_collector_agent.py",
+      "target": "/usr/local/bin/claude-collector",
+      "type": "bind"
+    }
+  ],
+  
+  // VS Code customizations
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.env.linux": {
+          "CLAUDE_COLLECTOR_ENDPOINT": "${localEnv:CLAUDE_COLLECTOR_ENDPOINT:http://host.docker.internal:8787/collect}"
+        }
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-vscode.cpptools"
+      ]
+    }
+  }
+}
